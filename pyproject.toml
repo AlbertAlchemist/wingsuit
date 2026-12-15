@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wingsuit"
+version = "0.1.0"
+description = "Talk. It clicks. An open re-creation of real-time, voice-driven computer use (inspired by OpenAI Skydive)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = []
+
+[project.optional-dependencies]
+desktop = ["pyautogui>=0.9.54", "mss>=9", "Pillow>=10", "pyperclip>=1.8", "pygetwindow>=0.0.9"]
+voice = ["SpeechRecognition>=3.10", "PyAudio>=0.2.13", "sounddevice>=0.4"]
+openai = ["openai>=1.40"]
+anthropic = ["anthropic>=0.40"]
+all = ["wingsuit[desktop,voice,openai,anthropic]"]
+dev = ["pytest>=8"]
+
+[project.scripts]
+wingsuit = "wingsuit.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["wingsuit*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
